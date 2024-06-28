@@ -1,0 +1,15 @@
+policy,safety_factor,stockout_days,fill_rate,unsold_per_week
+Last week's sales,1.0,87,0.8853,53.0
+Last week's sales,1.05,72,0.9055,77.1
+Last week's sales,1.1,51,0.921,105.4
+Last week's sales,1.15,44,0.9321,137.5
+Last week's sales,1.2,37,0.9422,170.6
+Last week's sales,1.25,32,0.9522,203.7
+Last week's sales,1.3,27,0.962,237.1
+Random Forest forecast,1.0,67,0.9531,9.2
+Random Forest forecast,1.05,40,0.9795,28.6
+Random Forest forecast,1.1,20,0.9953,57.5
+Random Forest forecast,1.15,1,1.0,96.2
+Random Forest forecast,1.2,0,1.0,139.1
+Random Forest forecast,1.25,0,1.0,182.0
+Random Forest forecast,1.3,0,1.0,224.9
