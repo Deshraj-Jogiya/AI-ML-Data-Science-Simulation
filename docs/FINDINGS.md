@@ -39,3 +39,25 @@ promotion weeks, which last week's sales cannot anticipate but the published pro
 reduction from `README.md`.
 
 **Skills shown.** pandas, inventory simulation in Python, scikit-learn forecasts, pytest (`test_stockout_simulation_counts_days_demand_exceeds_stock`).
+
+## Can extra stock make up for a weaker forecast?
+
+**Test.** `models/safety_sweep.py` reruns the same weekly top-up simulation on the same test weeks with the safety factor (how far
+above its demand estimate each policy orders) moved from 1.00 to 1.30, for both policies.
+
+| Safety factor | Last week's sales: stock-out days | Fill rate | Unsold per branch-category week | Forecast: stock-out days | Fill rate | Unsold per branch-category week |
+|---|---|---|---|---|---|---|
+| 1.00 | 87 | 88.5% | 53.0 | 67 | 95.3% | 9.2 |
+| 1.10 (current) | 51 | 92.1% | 105.4 | 20 | 99.5% | 57.5 |
+| 1.15 | 44 | 93.2% | 137.5 | 1 | 100% | 96.2 |
+| 1.20 | 37 | 94.2% | 170.6 | 0 | 100% | 139.1 |
+| 1.30 | 27 | 96.2% | 237.1 | 0 | 100% | 224.9 |
+
+**What it shows.** Ordering 30% above last week's sales still leaves 27 stock-out days and a 96.2% fill rate, while holding 237 unsold
+units per branch-category week. The forecast at the current 10% buffer already does better on every count: 20 stock-out days, 99.5%
+filled and 57.5 units left over. Extra stock cannot buy back what the weaker estimate misses; it mostly adds units nobody buys.
+
+**Decision.** The forecast policy keeps the 1.10 factor. Moving it to 1.15 removes 19 of the 20 stock-out days for 38.7 more unsold
+units per week, a trade a store manager can choose by category; the last-week rule has no setting that reaches the forecast's fill rate.
+
+**Source.** `exports/safety_factor_sweep.csv` (all seven factors for both policies), `models/safety_sweep.py`, `tests/test_safety_sweep.py`.
